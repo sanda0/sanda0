@@ -12,7 +12,8 @@ blurb: "Pixel-art sliding puzzle game for Android. Swipe, slide until you hit a 
 video: "videos/slide-knight-trailer.mp4"
 video_poster: "images/projects/slide-knight/trailer-poster.png"
 links:
-  - label: "google play: coming soon"
+  - label: "google play"
+    url: "https://play.google.com/store/apps/details?id=me.sandakelum.slideknight"
 gallery_portrait: true
 gallery:
   - src: "images/projects/slide-knight/screenshot-1.png"
