@@ -13,8 +13,8 @@ about: >
   I'm also an indie game developer: I design and build small games for mobile in Godot.
 
 # hero: one line per entry; hero_hl is added, highlighted, to the end of the last line
-hero: ["Fast backends by day.", "Small games"]
-hero_hl: "by moonlight."
+hero: ["Engineer by trade.", "Game maker"]
+hero_hl: "by heart."
 trust: ["5+ years in production", "open source on github", "games on google play"]
 
 # the two doors on the homepage; projects pick one with `door:` in their front matter
