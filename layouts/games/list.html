@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ .Title }}</title>
+{{ partial "seo.html" . }}
+{{- /*
+  Link-in-bio game catalog (Instagram etc.). Lists every project with door: "games",
+  so a new game shows up here as soon as its project page exists.
+*/ -}}
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--mono); line-height: 1.5; font-size: 16px; color: var(--text); }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 40px 18px 56px; }
+
+  .me { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding-top: 24px; }
+  .me h1 { font-size: 1.3rem; line-height: 1.25; }
+  .me h1::before { display: none; }
+  .me .hl { color: var(--accent); }
+  .me p { font-size: 0.88rem; max-width: 34ch; }
+
+  .games { margin-top: 36px; display: flex; flex-direction: column; gap: 22px; }
+  .game {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .banner { display: block; line-height: 0; box-shadow: none; border-bottom: 2px solid var(--border); }
+  .banner img { width: 100%; height: auto; display: block; }
+  .game-body { padding: 16px; }
+  .game-top { display: flex; gap: 12px; align-items: center; }
+  .game-top img { width: 48px; height: 48px; flex-shrink: 0; border: 2px solid var(--border); }
+  .game h2 { font-size: 1rem; line-height: 1.3; }
+  .game h2::before { display: none; }
+  .game p { margin-top: 10px; font-size: 0.86rem; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; margin-top: 14px; padding: 13px 16px;
+    font-family: var(--pixel); font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--bg); background: var(--accent);
+    border: 2px solid var(--accent);
+    box-shadow: 3px 3px 0 var(--shadow);
+    transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+  }
+  .btn:hover, .btn:focus-visible { color: var(--bg); box-shadow: 5px 5px 0 var(--moon); transform: translate(-2px, -2px); }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-ghost { color: var(--moon); background: transparent; border-color: var(--border); }
+  .btn-ghost:hover, .btn-ghost:focus-visible { color: var(--accent); border-color: var(--moon); }
+  .details { display: inline-block; margin-top: 12px; font-size: 0.8rem; }
+
+  .more { margin-top: 32px; display: flex; flex-direction: column; }
+  .more .btn { margin-top: 12px; }
+
+  footer { margin-top: 40px; padding-top: 18px; text-align: center; color: var(--muted); font-size: 0.75rem; }
+  @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
+</style>
+{{ partial "theme.html" . }}
+</head>
+<body>
+{{- $ref := .Params.play_referrer }}
+{{- $play := `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10-9.5L4 2.5zm11.4 8.2 2.7-2.6L6.6 1.6l8.8 9.1zm0 2.6-8.8 9.1 11.5-6.5-2.7-2.6zm3.9-4.5-2.9 2.7 2.9 2.7 2.8-1.6c.9-.5.9-1.8 0-2.3l-2.8-1.5z"/></svg>` | safeHTML }}
+<div class="wrap">
+
+  <header class="me">
+    <h1>{{ .Title | replaceRE "(by Sandakelum)$" `<span class="hl">$1</span>` | safeHTML }}</h1>
+  </header>
+
+  <main class="games">
+    {{- range sort (where (where site.RegularPages "Section" "projects") "Params.door" "games") "Params.weight" }}
+    {{- $store := "" }}
+    {{- range .Params.links }}{{ if and .url (in .url "play.google.com") }}{{ $store = .url }}{{ end }}{{ end }}
+    {{- if and $store $ref }}{{ $store = printf "%s&referrer=%s" $store (urlquery $ref) }}{{ end }}
+    <article class="game">
+      {{- with .Params.image }}{{ with resources.Get . }}{{ $img := .Resize "960x webp q80" }}
+      <a class="banner" href="{{ $store | default $.RelPermalink }}"{{ if $store }} target="_blank" rel="noopener"{{ end }} aria-hidden="true" tabindex="-1">
+        <img src="{{ $img.RelPermalink }}" alt="" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy">
+      </a>
+      {{- end }}{{ end }}
+      <div class="game-body">
+        <div class="game-top">
+          {{ with .Params.logo }}<img src="{{ . | relURL }}" alt="" width="48" height="48">{{ end }}
+          <h2>{{ .Title }}</h2>
+        </div>
+        <p>{{ .Params.blurb | default .Summary }}</p>
+        {{- if $store }}
+        <a class="btn" href="{{ $store }}" target="_blank" rel="noopener">{{ $play }} get it on google play</a>
+        {{- else }}
+        <span class="btn btn-ghost">coming soon</span>
+        {{- end }}
+        <a class="details" href="{{ .RelPermalink }}">screenshots &amp; details →</a>
+      </div>
+    </article>
+    {{- end }}
+  </main>
+
+  <nav class="more">
+    {{- with site.Params.googleplay }}
+    <a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">all my games on google play</a>
+    {{- end }}
+    <a class="btn btn-ghost" href="{{ "/" | relURL }}">sandakelum.me</a>
+    <a class="btn btn-ghost" href="{{ "contact/" | relURL }}">contact</a>
+  </nav>
+
+  <footer>&copy; {{ now.Format "2006" }} Sandakelum</footer>
+
+</div>
+</body>
+</html>

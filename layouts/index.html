@@ -227,9 +227,7 @@
       <p class="tagline">{{ .Site.Params.tagline }}</p>
       <div class="actions">
         <a class="btn btn-primary" href="{{ "projects/" | relURL }}">see my projects</a>
-        {{- with site.Params.googleplay }}
-        <a class="btn" href="{{ . }}" target="_blank" rel="noopener">play my games</a>
-        {{- end }}
+        <a class="btn" href="{{ "games/" | relURL }}">play my games</a>
       </div>
       <p class="trust">{{ delimit .Params.trust " · " }}</p>
     </div>
