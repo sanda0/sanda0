@@ -10,7 +10,7 @@ about: >
   in C++, Go, PHP (Laravel) and TypeScript. I also build browser extensions and the native
   host apps that let them talk to the operating system. I've architected multi-tenant
   applications, real-time monitoring tools, and scalable REST/GraphQL APIs.
-  I'm also an indie game developer: I design and build small games for mobile in Godot.
+  I'm also an indie game developer: I design and build games for mobile in Godot.
 
 # hero: one line per entry; hero_hl is added, highlighted, to the end of the last line
 hero: ["Engineer by trade.", "Game maker"]
@@ -22,7 +22,7 @@ doors:
   - key: "software"
     line: "Backends and tools for people who run their own servers."
   - key: "games"
-    line: "Small games for mobile, quick to pick up."
+    line: "Games for mobile, quick to pick up."
 
 
 contact:

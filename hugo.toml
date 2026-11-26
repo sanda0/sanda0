@@ -12,7 +12,7 @@ disableKinds = ['taxonomy', 'term']
   priority = 0.5
 
 [params]
-  tagline = "Senior software engineer and indie game developer. I build fast backends, browser extensions with native host apps, and small mobile games."
+  tagline = "Senior software engineer and indie game developer. I build fast backends, browser extensions with native host apps, and mobile games."
   description = "Software engineer (5+ years): high-performance backends, IPC/RPC, C++, Go, Laravel, TypeScript. Indie game developer making mobile games in Godot."
   author = "Sandakelum Priyamantha"
   email = "sandakelum.work@gmail.com"
