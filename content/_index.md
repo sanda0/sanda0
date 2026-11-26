@@ -3,14 +3,14 @@ sitemap:
   priority: 1.0
   changefreq: weekly
 title: "Sandakelum Priyamantha | Software Engineer & Game Dev"
-description: "Software engineer with 5+ years building fast backends and IPC/RPC in C++, Go, Laravel and TypeScript. Indie game dev making mobile games in Godot."
+description: "Software engineer with 5+ years building fast backends and IPC/RPC in C++, Go, Laravel and TypeScript. Indie game dev making games with Godot and raylib."
 
 about: >
   Software engineer with 5+ years of experience building high-performance backend systems
   in C++, Go, PHP (Laravel) and TypeScript. I also build browser extensions and the native
   host apps that let them talk to the operating system. I've architected multi-tenant
   applications, real-time monitoring tools, and scalable REST/GraphQL APIs.
-  I'm also an indie game developer: I design and build games for mobile in Godot.
+  I'm also an indie game developer: I design and build games with Godot and raylib.
 
 # hero: one line per entry; hero_hl is added, highlighted, to the end of the last line
 hero: ["Engineer by trade.", "Game maker"]
@@ -22,7 +22,7 @@ doors:
   - key: "software"
     line: "Backends and tools for people who run their own servers."
   - key: "games"
-    line: "Games for mobile, quick to pick up."
+    line: "Games that are quick to pick up."
 
 
 contact:
