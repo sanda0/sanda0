@@ -2,7 +2,7 @@
 sitemap:
   priority: 0.7
 title: "KashLedger Accounting System"
-tags_display: "laravel · react · ts · mysql"
+tags_display: "Laravel · React · TypeScript · MySQL"
 links:
   - label: ""
     url: ""

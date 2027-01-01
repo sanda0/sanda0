@@ -1,104 +1,99 @@
 {{- /*
-  Brand theme: "Sandakelum" = moonlight. Navy night, moon-cream text, one orange accent,
-  pixel headings, square corners. Included last in every <head>,
-  so these tokens and rules override each page's own inline <style>.
-  Brand assets in /static/brand/ come from pixelforge/brand (bash src/render.sh -> out/web/).
+  Site theme: white ground, near-black ink, one teal accent. Change the colors here only (plus theme-color and static/brand). Archivo throughout, mono for code only.
+  Included last in every <head>, so these tokens and rules override each page's own inline <style>.
+  Icons and the share image live in /static/brand/.
 */ -}}
 <link rel="icon" href="{{ "brand/favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ "brand/icon-512.png" | relURL }}">
-<meta name="theme-color" content="#0E1430">
+<meta name="theme-color" content="#0F766E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
 <style>
   :root {
-    --bg: #0E1430;          /* deep night */
-    --surface: #17224D;     /* brand navy */
-    --text: #F4F0DC;        /* moon cream */
-    --text-soft: #C9CEE6;
-    --muted: #8F9BCB;       /* moonlit snow */
-    --accent: #FF6B35;      /* the orange spark */
-    --moon: #F4F0DC;
-    --border: #2B3A7A;      /* far mountains */
-    --shadow: #0A0F26;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --pixel: "Silkscreen", var(--mono);
-    color-scheme: dark;
+    --bg: #FFFFFF;
+    --surface: #F1F6F6;     /* cards */
+    --on-accent: #D9EFEC;   /* secondary text on teal */
+    --text: #12232B;
+    --text-soft: #38494F;
+    --muted: #566970;
+    --accent: #0F766E;
+    --accent-dark: #0B5A54;
+    --border: #D5E1E1;
+    --radius: 12px;
+    --sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light;
   }
 
-  html { background-color: var(--bg); }
-  body { background: transparent !important; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); }
+  ::selection { background: var(--accent); color: #fff; }
 
-  /* square, pixel-perfect corners everywhere */
-  *, *::before, *::after { border-radius: 0 !important; }
-
-  ::selection { background: var(--accent); color: var(--bg); }
-
-  /* pixel type for headings and navigation */
-  h1, h2, h3, nav, .prompt, .back {
-    font-family: var(--pixel);
-    font-weight: 400;
-    letter-spacing: 0.02em;
-  }
-  h1 { color: var(--moon); }
-  h3 { font-size: 1rem; }
+  h1, h2, h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: var(--text); }
   p { color: var(--text-soft); }
 
-  /* section markers: a single orange pixel instead of "// " */
-  h1::before, h2::before {
-    content: "";
-    display: inline-block;
-    width: 0.5em;
-    height: 0.5em;
-    margin-right: 0.6em;
-    vertical-align: 0.12em;
-    background: var(--accent);
-  }
-  .header-top h1::before { display: none; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h3 a, .project-title a, .post-title a, .pr-title a { color: var(--text); }
+  h3 a:hover, .project-title a:hover, .post-title a:hover, .pr-title a:hover { color: var(--accent); }
+  .content p a, .content li a, p a { text-decoration: underline; text-underline-offset: 3px; }
 
-  a { color: var(--moon); text-decoration: none; box-shadow: inset 0 -2px 0 var(--accent); }
-  a:hover { color: var(--accent); text-decoration: none; box-shadow: none; }
-  nav a, .back, h3 a, .project-title a, .post-title a { box-shadow: none; }
-  nav a:hover, .back:hover { color: var(--accent); }
-  /* nav links: a quiet underline always shows they're links; on hover an orange bar fills it from the left */
-  nav a {
-    color: var(--text-soft);
-    padding-bottom: 3px;
-    background:
-      linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat,
-      linear-gradient(var(--border), var(--border)) left bottom / 100% 2px no-repeat;
-    transition: background-size 0.2s steps(4), color 0.15s;
-  }
-  nav a:hover, nav a:focus-visible { color: var(--accent); background-size: 100% 2px, 100% 2px; }
-  @media (prefers-reduced-motion: reduce) { nav a { transition: none; } }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* inner pages */
+  .back { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .wrap > h1 { font-size: 2.25rem; }
+  .page-desc { font-size: 1.05rem; }
+  .wrap > h1:has(+ .page-desc) { margin-bottom: 24px; }
 
-  /* the whoami prompt reads like moonlight */
-  .prompt { color: var(--muted); }
-  .prompt::after { content: "_"; color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 2px; }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .prompt::after { animation: none; } }
-
-  /* avatar: square with a stepped pixel frame */
-  .avatar {
-    border: 0 !important;
-    box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--moon), 6px 6px 0 6px var(--accent);
-  }
-
-  /* cards: navy panels with a hard pixel drop shadow */
-  .project, .item, .pr-card, .post-item, .cover, .content pre {
+  .project, .item, .pr-card, .post-item {
     background: var(--surface);
-    border: 2px solid var(--border) !important;
-    box-shadow: 4px 4px 0 var(--shadow);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
   }
-  .project:hover, .item:hover, .pr-card:hover, .post-item:hover {
-    border-color: var(--moon) !important;
-    box-shadow: 4px 4px 0 var(--accent);
+  .project, .pr-card, .post-item { transition: border-color 0.15s ease; }
+  .project:hover, .pr-card:hover, .post-item:hover { border-color: var(--accent); }
+  .project p, .item-desc, .post-excerpt { color: var(--text-soft); font-size: 0.98rem; }
+  .project-tags, .meta, .item-period, .post-source, .post-date, .pr-repo, .pr-date { font-size: 0.875rem; }
+  .item-period { text-transform: capitalize; }
+  .project-tags, .item-period, .meta { color: var(--muted); }
+  .cover, .trailer, .gallery img { border: 1px solid var(--border); border-radius: var(--radius); }
+  .gallery a:hover img, .gallery a:focus-visible img { border-color: var(--accent); }
+  .content h2, .gallery-title { color: var(--text); font-size: 1.35rem; }
+  .content h3 { font-size: 1.1rem; }
+  .content ul, .content ol { padding-left: 1.3em; margin-bottom: 1.2em; }
+  .content li { color: var(--text-soft); margin-bottom: 0.4em; }
+
+  code { font-family: var(--mono); color: var(--text); }
+  .content code { background: var(--surface); border: 0; border-radius: 4px; }
+  /* highlighted blocks use Hugo's dark style, so every block sits on a dark panel */
+  .content pre { background: #0D1117; border: 0; border-radius: var(--radius); }
+  .content pre code { background: none; color: #E6EDF3; }
+
+  .lightbox button, .lightbox-close, .lightbox-close:hover { color: #fff; }
+
+  /* buttons: homepage and games page */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .project-tags { color: var(--accent); }
+  .btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .btn-primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .btn-primary:hover { color: #fff; background: var(--accent-dark); border-color: var(--accent-dark); }
 
+  footer { border-top: 1px solid var(--border); font-size: 0.875rem; }
 
-  code { color: var(--moon); }
-
-  footer { border-top: 2px dashed var(--border) !important; }
+  @media (max-width: 480px) { .wrap > h1 { font-size: 1.8rem; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>

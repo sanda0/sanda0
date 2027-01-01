@@ -6,241 +6,133 @@
 <title>{{ .Site.Title }}</title>
 {{ partial "seo.html" . }}
 <style>
-  :root {
-    --bg: #0d0f12;
-    --surface: #15181d;
-    --text: #e6e6e6;
-    --muted: #8b939e;
-    --accent: #7ee787;
-    --border: #232830;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { line-height: 1.6; font-size: 17px; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    line-height: 1.6;
-    font-size: 16px;
-  }
+  .in { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* hero: one teal field, edge to edge */
+  .top { background: var(--accent); color: #fff; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 24px; }
+  .who { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .who h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0; color: #fff; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  nav a { color: #fff; font-size: 1rem; font-weight: 500; padding: 8px 0; }
+  nav a:hover { color: #fff; }
+  .top a:focus-visible { outline-color: #fff; }
 
-  .wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 64px 24px 96px;
-  }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px 64px; align-items: center; padding-top: 80px; padding-bottom: 96px; }
+  .hero-line { font-size: clamp(2.3rem, 4.6vw, 3.5rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
+  .tagline { margin-top: 22px; font-size: 1.15rem; max-width: 52ch; color: var(--on-accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .top .btn { color: #fff; background: transparent; border-color: #7FBDB6; }
+  .top .btn:hover { background: var(--accent-dark); border-color: #fff; }
+  .top .btn-primary { color: var(--accent); background: #fff; border-color: #fff; }
+  .top .btn-primary:hover { color: var(--accent-dark); background: var(--on-accent); }
+  .trust { margin-top: 22px; font-size: 0.95rem; color: var(--on-accent); }
 
-  header { margin-bottom: 56px; }
+  /* example workflow: steps joined by a line */
+  .flow { background: #fff; border-radius: 16px; padding: 26px 28px 28px; }
+  .flow-title { font-weight: 600; color: var(--text); }
+  .flow ol { list-style: none; margin-top: 20px; }
+  .flow li { position: relative; padding: 0 0 20px 42px; }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 0; width: 2px; background: var(--border); }
+  .flow svg { position: absolute; left: 0; top: 0; width: 26px; height: 26px; }
+  .flow b { display: block; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .flow span { display: block; font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
 
-  .header-top {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 12px;
-  }
+  section { padding-top: 80px; }
+  h2 { font-size: 1.9rem; }
 
-  .avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  .prompt {
-    color: var(--accent);
-    font-size: 14px;
-    margin-bottom: 8px;
-  }
-
-  h1 {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .tagline {
-    color: var(--muted);
-    margin-top: 8px;
-    font-size: 0.95rem;
-  }
-
-  nav {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    font-size: 0.9rem;
-  }
-
-  nav a { color: var(--muted); }
-  nav a:hover { color: var(--accent); text-decoration: none; }
-
-  section { margin-bottom: 56px; }
-
-  h2 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 20px;
-    font-weight: 500;
-  }
-
-  h2::before {
-    content: "// ";
-    color: var(--accent);
-  }
-
-  p { color: var(--text-soft); max-width: 60ch; }
-
-
-  footer {
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-    color: var(--muted);
-    font-size: 0.8rem;
-  }
-
-  /* hero */
-  .hero { margin-top: 36px; }
-  .hero-line {
-    font-size: 1.55rem;
-    line-height: 1.35;
-    color: var(--text);
-    font-weight: 600;
-    max-width: 30ch;
-  }
-  .hl { color: var(--accent); white-space: nowrap; }
-  .hero .tagline { margin-top: 14px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .btn {
-    display: inline-block;
-    padding: 9px 16px;
-    font-family: var(--pixel, var(--mono));
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    color: var(--text);
-    background: var(--surface);
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--shadow, #000) !important;
-    transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
-  }
-  .btn:hover { color: var(--text); border-color: var(--moon, var(--text)); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent) !important; }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-  .btn-primary:hover { color: var(--bg); border-color: var(--accent); box-shadow: 5px 5px 0 var(--moon, var(--text)) !important; }
-  .trust { margin-top: 16px; font-size: 0.78rem; color: var(--muted); }
-
-  /* personal projects, grouped by door; one project per row */
-  .doors { display: flex; flex-direction: column; gap: 32px; }
-  .door { display: flex; flex-direction: column; gap: 12px; }
-  .door-cards { display: flex; flex-direction: column; gap: 16px; }
-  .door-title { display: block; font-family: var(--pixel, var(--mono)); font-size: 0.9rem; color: var(--accent); }
-  .door-line { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
-  .feature-card {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 16px;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--shadow, #000);
-    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), border-color 0.12s;
-  }
-  .feature-card:hover {
-    border-color: var(--moon, var(--accent));
-    box-shadow: 6px 6px 0 var(--accent);
-    transform: translate(-2px, -2px);
-  }
+  .door-line { display: block; margin-top: 6px; color: var(--muted); }
+  .door-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+  .feature-card { display: flex; flex-direction: column; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.15s ease; }
+  .feature-card:hover { border-color: var(--accent); }
   .feature-top { display: flex; gap: 14px; align-items: center; }
-  .feature-logo { flex-shrink: 0; box-shadow: none !important; display: block; line-height: 0; }
-  .feature-logo img {
-    width: 56px;
-    height: 56px;
-    object-fit: cover;
-    border: 2px solid var(--border);
-    box-shadow: 3px 3px 0 var(--shadow, #000);
+  .feature-logo { flex-shrink: 0; display: block; line-height: 0; }
+  .feature-logo img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; }
+  .feature-card h3 { font-size: 1.2rem; }
+  .feature-tags { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .feature-card p { margin-top: 14px; flex: 1; }
+  .feature-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 500; font-size: 1rem; }
+  .feature-links .soon { color: var(--muted); }
+  .all-projects { display: inline-block; margin-top: 24px; font-weight: 600; }
+  .side-note { margin-top: 12px; font-size: 0.95rem; color: var(--muted); }
+
+  #about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 48px; }
+  #about p { font-size: 1.15rem; max-width: 66ch; }
+
+  .say-hi { margin-top: 88px; padding: 48px; background: var(--surface); border-radius: 16px; }
+  .prompts { margin-top: 12px; font-size: 1.1rem; max-width: 56ch; }
+
+  footer { margin-top: 72px; padding-top: 24px; padding-bottom: 40px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 52px; padding-bottom: 60px; }
+    #about { grid-template-columns: minmax(0, 1fr); }
   }
-  .feature-card:hover .feature-logo img { border-color: var(--accent); }
-  .feature-card h3 { font-size: 0.95rem; line-height: 1.3; }
-  .feature-card h3 a { box-shadow: none; }
-  .feature-tags { color: var(--accent); font-size: 0.72rem; margin-top: 4px; }
-  .feature-card p { margin-top: 12px; font-size: 0.88rem; flex: 1; }
-  .feature-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; }
-  .feature-links .soon { color: var(--muted); border: 1px dashed var(--border); padding: 0 6px; }
-  .side-note { margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
-  .all-projects { display: inline-block; margin-top: 20px; font-size: 0.85rem; }
-
-
-  /* say hi */
-  .say-hi {
-    padding: 24px;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--shadow, #000);
-  }
-  .prompts { margin-top: 12px; font-size: 0.9rem; }
-
   @media (max-width: 640px) {
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .btn, .btn:hover, .feature-card, .feature-card:hover { transition: none; transform: none; }
-  }
-
-  @media (max-width: 480px) {
-    .hero-line { font-size: 1.25rem; }
-    .say-hi { padding: 18px; }
-    h1 { font-size: 1.6rem; }
+    body { font-size: 16px; }
+    .in { padding-left: 20px; padding-right: 20px; }
+    .door-cards { grid-template-columns: minmax(0, 1fr); }
+    nav { gap: 0 20px; }
+    section { padding-top: 56px; }
+    h2 { font-size: 1.6rem; }
+    .say-hi { margin-top: 64px; padding: 28px 24px; }
   }
 </style>
 {{ partial "theme.html" . }}
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <div class="header-top">
-      <img src="/images/img.webp" alt="Sandakelum Priyamantha" class="avatar" width="72" height="72">
-      <div>
-        <div class="prompt">$ whoami</div>
-        <h1>Sandakelum Priyamantha</h1>
-      </div>
+<header class="top">
+  <div class="in bar">
+    <div class="who">
+      <img src="/images/img.webp" alt="" class="avatar" width="48" height="48">
+      <h1>Sandakelum Priyamantha</h1>
     </div>
     <nav>
-      <a href="{{ "experience/" | relURL }}">experience</a>
-      <a href="{{ "projects/" | relURL }}">projects</a>
-      <a href="{{ "posts/" | relURL }}">writing</a>
-      <a href="{{ "contributions/" | relURL }}">contrib</a>
-      <a href="{{ "contact/" | relURL }}">contact</a>
+      <a href="{{ "experience/" | relURL }}">Experience</a>
+      <a href="{{ "projects/" | relURL }}">Projects</a>
+      <a href="{{ "posts/" | relURL }}">Writing</a>
+      <a href="{{ "contributions/" | relURL }}">Contributions</a>
+      <a href="{{ "contact/" | relURL }}">Contact</a>
     </nav>
-
-    {{- $projects := where site.RegularPages "Section" "projects" }}
-    <div class="hero">
-      <p class="hero-line">{{ delimit .Params.hero "<br>" | safeHTML }} <span class="hl">{{ .Params.hero_hl }}</span></p>
+  </div>
+  <div class="in hero">
+    <div>
+      <p class="hero-line">{{ delimit .Params.hero " " }} {{ .Params.hero_hl }}</p>
       <p class="tagline">{{ .Site.Params.tagline }}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{{ "projects/" | relURL }}">see my projects</a>
-        <a class="btn" href="{{ "experience/" | relURL }}">my experience</a>
+        <a class="btn btn-primary" href="{{ "projects/" | relURL }}">See my projects</a>
+        <a class="btn" href="{{ "experience/" | relURL }}">My experience</a>
       </div>
       <p class="trust">{{ delimit .Params.trust " · " }}</p>
     </div>
-  </header>
+    {{- with .Params.workflow }}
+    <div class="flow">
+      <p class="flow-title">{{ .title }}</p>
+      <ol>
+        {{- range .steps }}
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--accent)"/><path d="M7.5 13.4l3.7 3.7 7.3-7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>{{ .do }}</b><span>{{ .how }}</span></li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+  </div>
+</header>
+
+{{- $projects := where site.RegularPages "Section" "projects" }}
+<main class="in">
 
   <section id="projects">
-    <h2>personal projects</h2>
+    <h2>Projects</h2>
     <div class="doors">
       {{- range .Params.doors }}
       {{- $key := .key }}
       <div class="door">
         <div class="door-head">
-          <span class="door-title">&gt; {{ $key }}</span>
           <span class="door-line">{{ .line }}</span>
         </div>
         <div class="door-cards">
@@ -259,9 +151,9 @@
           </div>
           <p>{{ .Params.blurb | default .Summary }}</p>
           <div class="feature-links">
-            <a href="{{ .RelPermalink }}">details →</a>
+            <a href="{{ .RelPermalink }}">Details →</a>
             {{- range .Params.links }}{{ if .url }}
-            <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label | replaceRE "repository$" "" | strings.TrimSpace }}</a>
+            <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label | replaceRE "repository$" "" | strings.TrimSpace | replaceRE "^github$" "GitHub" | strings.FirstUpper }}</a>
             {{- else if .label }}
             <span class="soon">{{ .label }}</span>
             {{- end }}{{ end }}
@@ -272,38 +164,37 @@
       </div>
       {{- end }}
     </div>
-    <a class="all-projects" href="{{ "projects/" | relURL }}">all projects →</a>
+    <a class="all-projects" href="{{ "projects/" | relURL }}">All projects →</a>
     {{- with .Params.side }}
-    <p class="side-note">{{ . }} <a href="{{ "games/" | relURL }}">see&nbsp;them&nbsp;→</a></p>
+    <p class="side-note">{{ . }} <a href="{{ "games/" | relURL }}">See&nbsp;them&nbsp;→</a></p>
     {{- end }}
   </section>
 
   <section id="about">
-    <h2>about</h2>
+    <h2>About</h2>
     <p>{{ .Params.about }}</p>
   </section>
 
   {{- with .Params.contact }}
   <section id="say-hi" class="say-hi">
-    <h2>say hi</h2>
-    <p class="hero-line">{{ .lead }} <span class="hl">{{ .hl }}</span></p>
+    <h2>{{ .lead }} {{ .hl }}</h2>
     <p class="prompts">{{ delimit .prompts " " }} Tell me about it.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="mailto:{{ site.Params.email }}">email me</a>
+      <a class="btn btn-primary" href="mailto:{{ site.Params.email }}">Email me</a>
       {{- with site.Params.whatsapp }}
-      <a class="btn" href="https://wa.me/{{ . }}" target="_blank" rel="noopener">whatsapp</a>
+      <a class="btn" href="https://wa.me/{{ . }}" target="_blank" rel="noopener">WhatsApp</a>
       {{- end }}
-      <a class="btn" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener">linkedin</a>
-      <a class="btn" href="{{ site.Params.github }}" target="_blank" rel="noopener">github</a>
+      <a class="btn" href="{{ site.Params.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
   {{- end }}
 
   <footer>
-    built with hugo — &copy; {{ now.Format "2006" }} Sandakelum{{ with site.Params.rss }} · <a href="{{ . }}" target="_blank" rel="noopener">rss</a>{{ end }}
+    Built with Hugo. &copy; {{ now.Format "2006" }} Sandakelum{{ with site.Params.rss }} · <a href="{{ . }}" target="_blank" rel="noopener">RSS</a>{{ end }}
   </footer>
 
-</div>
+</main>
 
 <script type="application/ld+json">
 {

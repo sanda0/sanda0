@@ -6,29 +6,19 @@
 <title>Contact — Sandakelum</title>
 {{ partial "seo.html" . }}
 <style>
-  :root {
-    --bg: #0d0f12;
-    --surface: #15181d;
-    --text: #e6e6e6;
-    --muted: #8b939e;
-    --accent: #7ee787;
-    --border: #232830;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: var(--mono); line-height: 1.6; font-size: 16px; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; font-size: 16px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
   .back { font-size: 0.85rem; color: var(--muted); margin-bottom: 40px; display: block; }
   .back:hover { color: var(--accent); text-decoration: none; }
   h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 32px; }
-  h1::before { content: "// "; color: var(--accent); }
   .page-desc { color: var(--muted); font-size: 0.875rem; margin-top: -16px; margin-bottom: 28px; }
   .contact-list { display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; }
   .contact-row { display: flex; gap: 12px; }
-  .contact-label { color: var(--muted); min-width: 80px; flex-shrink: 0; }
-  .contact-row a, .contact-row span { overflow-wrap: break-word; word-break: break-all; min-width: 0; }
+  .contact-row .contact-label { color: var(--muted); min-width: 96px; flex-shrink: 0; }
+  .contact-row a { overflow-wrap: break-word; word-break: break-all; min-width: 0; }
   footer { border-top: 1px solid var(--border); padding-top: 24px; color: var(--muted); font-size: 0.8rem; margin-top: 64px; }
   @media (max-width: 480px) {
     .wrap { padding: 40px 18px 64px; }
@@ -42,42 +32,42 @@
 
   <a href="{{ "/" | relURL }}" class="back">← sandakelum.me</a>
 
-  <h1>contact</h1>
+  <h1>Contact</h1>
   {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
 
   <div class="contact-list">
     <div class="contact-row">
-      <span class="contact-label">email</span>
+      <span class="contact-label">Email</span>
       <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
     </div>
     {{ with .Site.Params.whatsapp }}
     <div class="contact-row">
-      <span class="contact-label">whatsapp</span>
+      <span class="contact-label">WhatsApp</span>
       <a href="https://wa.me/{{ . }}" target="_blank" rel="noopener">{{ $.Site.Params.phone }}</a>
     </div>
     {{ end }}
     {{ with .Site.Params.github }}
     <div class="contact-row">
-      <span class="contact-label">github</span>
+      <span class="contact-label">GitHub</span>
       <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
     </div>
     {{ end }}
     {{ with .Site.Params.linkedin }}
     <div class="contact-row">
-      <span class="contact-label">linkedin</span>
+      <span class="contact-label">LinkedIn</span>
       <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
     </div>
     {{ end }}
     {{ with .Site.Params.medium }}
     <div class="contact-row">
-      <span class="contact-label">medium</span>
+      <span class="contact-label">Medium</span>
       <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
     </div>
     {{ end }}
   </div>
 
   <footer>
-    built with hugo — &copy; {{ now.Format "2006" }} Sandakelum
+    Built with Hugo. &copy; {{ now.Format "2006" }} Sandakelum
   </footer>
 
 </div>
