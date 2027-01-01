@@ -94,6 +94,29 @@
 
   footer { border-top: 1px solid var(--border); font-size: 0.875rem; }
 
-  @media (max-width: 480px) { .wrap > h1 { font-size: 1.8rem; } }
+  .project-links:not(:has(a, .soon)) { display: none; }
+
+  /* phones: less empty space, and everything you tap is at least 44px tall */
+  @media (max-width: 640px) {
+    .wrap { padding: 12px 20px 48px; }
+    .wrap > h1 { font-size: 1.9rem; }
+    .wrap > footer { margin-top: 40px; }
+    .back { display: flex; align-items: center; min-height: 44px; margin-bottom: 12px; }
+    .project, .item, .pr-card, .post-item { padding: 18px; }
+
+    .links, .project-links { flex-wrap: wrap; gap: 0 24px; margin-top: 4px; font-size: 1rem; }
+    .links { margin-bottom: 20px; }
+    .links a, .project-links a, .item-company a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+    .item-company { margin-top: 0; font-size: 1rem; }
+    .item-desc { margin-top: 2px; }
+
+    /* the whole card opens its title link; the other links stay on top */
+    .project, .pr-card, .post-item, .feature-card { position: relative; }
+    .project-title a::after, .pr-title a::after, .post-title a::after, .feature-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+    .project-links a, .pr-repo, .feature-links a { position: relative; z-index: 1; }
+
+    .lightbox { padding: 12px; }
+    .lightbox button { top: 4px; right: 4px; width: 48px; height: 48px; }
+  }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
