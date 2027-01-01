@@ -6,17 +6,8 @@
 <title>{{ .Title }} — Sandakelum</title>
 {{ partial "seo.html" . }}
 <style>
-  :root {
-    --bg: #0d0f12;
-    --surface: #15181d;
-    --text: #e6e6e6;
-    --muted: #8b939e;
-    --accent: #7ee787;
-    --border: #232830;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: var(--mono); line-height: 1.7; font-size: 16px; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; font-size: 16px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
@@ -27,7 +18,7 @@
   .cover { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 24px; }
   .links { display: flex; gap: 16px; font-size: 0.9rem; margin-bottom: 40px; }
   .links .soon { color: var(--muted); border: 1px dashed var(--border); padding: 0 6px; }
-  .trailer { display: block; width: 100%; height: auto; border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--shadow, #000); background: #000; }
+  .trailer { display: block; width: 100%; height: auto; background: #000; }
   .content { color: var(--text-soft); }
   .content p { max-width: 65ch; margin-bottom: 1.2em; }
   .content h2 { color: var(--accent); margin: 2em 0 0.6em; font-size: 1rem; }
@@ -37,16 +28,15 @@
   .content pre code { background: none; border: none; padding: 0; }
   .gallery-title { color: var(--accent); margin: 2em 0 0.8em; font-size: 1rem; }
   .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .gallery a { display: block; box-shadow: none; }
+  .gallery a { display: block; }
   .gallery a:last-child:nth-child(odd) { grid-column: 1 / -1; } /* odd count: last one full width */
-  .gallery img { display: block; width: 100%; height: auto; border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--shadow, #000); transition: border-color 0.15s ease; }
-  .gallery a:hover img, .gallery a:focus-visible img { border-color: var(--moon, #fff); }
+  .gallery img { display: block; width: 100%; height: auto; transition: border-color 0.15s ease; }
   /* portrait phone screenshots (gallery_portrait: true): three across, two on phones */
   .gallery.portrait { grid-template-columns: repeat(3, 1fr); }
   .gallery.portrait a:last-child:nth-child(odd) { grid-column: auto; }
-  .lightbox { position: fixed; inset: 0; background: rgba(8, 11, 28, 0.94); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
+  .lightbox { position: fixed; inset: 0; background: rgba(10, 13, 22, 0.94); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 10; }
   .lightbox.open { display: flex; }
-  .lightbox img { max-width: 100%; max-height: 100%; border: 2px solid var(--border); }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
   .lightbox button { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: var(--text); font: 1.6rem var(--mono); cursor: pointer; }
   @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } .gallery.portrait { grid-template-columns: repeat(2, 1fr); } }
   footer { border-top: 1px solid var(--border); padding-top: 24px; color: var(--muted); font-size: 0.8rem; margin-top: 64px; }
@@ -61,7 +51,7 @@
 <body>
 <div class="wrap">
 
-  <a href="{{ "projects/" | relURL }}" class="back">← projects</a>
+  <a href="{{ "projects/" | relURL }}" class="back">← Projects</a>
 
   <h1>{{ .Title }}</h1>
   {{ with .Params.tags_display }}<div class="meta">{{ . }}</div>{{ end }}
@@ -83,14 +73,14 @@
   </div>
 
   {{ with .Params.video }}
-  <h2 class="gallery-title">trailer</h2>
+  <h2 class="gallery-title">Trailer</h2>
   <video class="trailer" controls playsinline preload="none"{{ with $.Params.video_poster }}{{ with resources.Get . }}{{ $p := .Process "webp q80" }} poster="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}"{{ end }}{{ end }}>
     <source src="{{ . | relURL }}" type="video/mp4">
   </video>
   {{ end }}
 
   {{ with .Params.gallery }}
-  <h2 class="gallery-title">screenshots</h2>
+  <h2 class="gallery-title">Screenshots</h2>
   {{ $portrait := $.Params.gallery_portrait }}
   <div class="gallery{{ if $portrait }} portrait{{ end }}">
     {{ range . }}{{ $alt := .alt }}{{ with resources.Get .src }}
@@ -122,7 +112,7 @@
   {{ end }}
 
   <footer>
-    built with hugo — &copy; {{ now.Format "2006" }} Sandakelum
+    Built with Hugo. &copy; {{ now.Format "2006" }} Sandakelum
   </footer>
 
 </div>

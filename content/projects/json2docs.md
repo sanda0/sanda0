@@ -2,9 +2,9 @@
 sitemap:
   priority: 0.7
 title: "json2docs"
-tags_display: "go"
+tags_display: "Go"
 links:
-  - label: "github repository"
+  - label: "GitHub repository"
     url: "https://github.com/sanda0/json2docs"
 weight: 4
 featured: true

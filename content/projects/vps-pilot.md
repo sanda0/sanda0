@@ -2,15 +2,15 @@
 sitemap:
   priority: 0.7
 title: "VPS Pilot"
-tags_display: "go · react · rust"
+tags_display: "Go · React · Rust"
 featured: true
 door: "software"
 logo: "images/projects/logos/vps-pilot.svg"
 blurb: "One self-hosted dashboard for your Linux VPSs: live stats, cron jobs and alerts."
 links:
-  - label: "website"
+  - label: "Website"
     url: "https://vpspilot.dev"
-  - label: "github repository"
+  - label: "GitHub repository"
     url: "https://github.com/sanda0/vps_pilot"
 weight: 1
 ---

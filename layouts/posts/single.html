@@ -6,22 +6,12 @@
 <title>{{ .Title }} — Sandakelum</title>
 {{ partial "seo.html" . }}
 <style>
-  :root {
-    --bg: #0d0f12;
-    --surface: #15181d;
-    --text: #e6e6e6;
-    --muted: #8b939e;
-    --accent: #7ee787;
-    --border: #232830;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: var(--mono);
+    font-family: var(--sans);
     line-height: 1.7;
     font-size: 16px;
   }
@@ -106,7 +96,7 @@
   </div>
 
   <footer>
-    built with hugo — &copy; {{ now.Format "2006" }} Sandakelum
+    Built with Hugo. &copy; {{ now.Format "2006" }} Sandakelum
   </footer>
 
 </div>

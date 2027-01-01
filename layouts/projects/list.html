@@ -6,24 +6,14 @@
 <title>Projects — Sandakelum</title>
 {{ partial "seo.html" . }}
 <style>
-  :root {
-    --bg: #0d0f12;
-    --surface: #15181d;
-    --text: #e6e6e6;
-    --muted: #8b939e;
-    --accent: #7ee787;
-    --border: #232830;
-    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: var(--mono); line-height: 1.6; font-size: 16px; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; font-size: 16px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
   .back { font-size: 0.85rem; color: var(--muted); margin-bottom: 40px; display: block; }
   .back:hover { color: var(--accent); text-decoration: none; }
   h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 32px; }
-  h1::before { content: "// "; color: var(--accent); }
   .page-desc { color: var(--muted); font-size: 0.875rem; margin-top: -16px; margin-bottom: 28px; }
   .projects { display: flex; flex-direction: column; gap: 16px; }
   .project { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 20px; transition: border-color 0.15s ease; }
@@ -49,7 +39,7 @@
 
   <a href="{{ "/" | relURL }}" class="back">← sandakelum.me</a>
 
-  <h1>projects</h1>
+  <h1>Projects</h1>
   {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
 
   <div class="projects">
@@ -76,7 +66,7 @@
   </div>
 
   <footer>
-    built with hugo — &copy; {{ now.Format "2006" }} Sandakelum
+    Built with Hugo. &copy; {{ now.Format "2006" }} Sandakelum
   </footer>
 
 </div>

@@ -3,7 +3,7 @@ sitemap:
   priority: 0.7
 title: "Blocky Blasters: Zombie Siege"
 description: "First-person shooter with tower defense for Android. Build towers, guard the village and survive 10 nights, or hold out against endless waves. Plays offline."
-tags_display: "godot · gdscript · android · admob"
+tags_display: "Godot · GDScript · Android · AdMob"
 weight: 11
 image: "images/projects/blocky-blasters.png"
 door: "games"
@@ -25,7 +25,7 @@ gallery:
   - src: "images/projects/blocky-blasters/screenshot-7.jpg"
     alt: "Two ways to play"
 links:
-  - label: "google play"
+  - label: "Google Play"
     url: "https://play.google.com/store/apps/details?id=com.thepixelforge.blockyblasters"
 ---
 
