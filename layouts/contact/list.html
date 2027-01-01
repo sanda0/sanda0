@@ -20,6 +20,13 @@
   .contact-row .contact-label { color: var(--muted); min-width: 96px; flex-shrink: 0; }
   .contact-row a { overflow-wrap: break-word; word-break: break-all; min-width: 0; }
   footer { border-top: 1px solid var(--border); padding-top: 24px; color: var(--muted); font-size: 0.8rem; margin-top: 64px; }
+  @media (max-width: 640px) {
+    .contact-list { gap: 0; border-top: 1px solid var(--border); font-size: 1.05rem; }
+    .contact-row { position: relative; flex-direction: column; gap: 0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .contact-row .contact-label { font-size: 0.9rem; }
+    .contact-row a { font-weight: 500; }
+    .contact-row a::after { content: ""; position: absolute; inset: 0; }
+  }
   @media (max-width: 480px) {
     .wrap { padding: 40px 18px 64px; }
     h1 { font-size: 1.2rem; }
@@ -49,19 +56,19 @@
     {{ with .Site.Params.github }}
     <div class="contact-row">
       <span class="contact-label">GitHub</span>
-      <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
+      <a href="{{ . }}" target="_blank" rel="noopener">{{ . | replaceRE `^https://(www\.)?|/$` "" }}</a>
     </div>
     {{ end }}
     {{ with .Site.Params.linkedin }}
     <div class="contact-row">
       <span class="contact-label">LinkedIn</span>
-      <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
+      <a href="{{ . }}" target="_blank" rel="noopener">{{ . | replaceRE `^https://(www\.)?|/$` "" }}</a>
     </div>
     {{ end }}
     {{ with .Site.Params.medium }}
     <div class="contact-row">
       <span class="contact-label">Medium</span>
-      <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
+      <a href="{{ . }}" target="_blank" rel="noopener">{{ . | replaceRE `^https://(www\.)?|/$` "" }}</a>
     </div>
     {{ end }}
   </div>
