@@ -138,8 +138,7 @@
   .btn-primary:hover { color: var(--bg); border-color: var(--accent); box-shadow: 5px 5px 0 var(--moon, var(--text)) !important; }
   .trust { margin-top: 16px; font-size: 0.78rem; color: var(--muted); }
 
-  /* personal projects: two doors */
-  /* software, then games; one project per row */
+  /* personal projects, grouped by door; one project per row */
   .doors { display: flex; flex-direction: column; gap: 32px; }
   .door { display: flex; flex-direction: column; gap: 12px; }
   .door-cards { display: flex; flex-direction: column; gap: 16px; }
@@ -176,6 +175,7 @@
   .feature-card p { margin-top: 12px; font-size: 0.88rem; flex: 1; }
   .feature-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; }
   .feature-links .soon { color: var(--muted); border: 1px dashed var(--border); padding: 0 6px; }
+  .side-note { margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
   .all-projects { display: inline-block; margin-top: 20px; font-size: 0.85rem; }
 
 
@@ -227,7 +227,7 @@
       <p class="tagline">{{ .Site.Params.tagline }}</p>
       <div class="actions">
         <a class="btn btn-primary" href="{{ "projects/" | relURL }}">see my projects</a>
-        <a class="btn" href="{{ "games/" | relURL }}">play my games</a>
+        <a class="btn" href="{{ "experience/" | relURL }}">my experience</a>
       </div>
       <p class="trust">{{ delimit .Params.trust " · " }}</p>
     </div>
@@ -247,9 +247,11 @@
         {{- range sort (where (where $projects "Params.featured" true) "Params.door" $key) "Params.weight" }}
         <article class="feature-card">
           <div class="feature-top">
-            <a href="{{ .RelPermalink }}" class="feature-logo" aria-hidden="true" tabindex="-1">
-              <img src="{{ .Params.logo | relURL }}" alt="" width="56" height="56" loading="lazy">
+            {{- $link := .RelPermalink }}{{ with .Params.logo }}
+            <a href="{{ $link }}" class="feature-logo" aria-hidden="true" tabindex="-1">
+              <img src="{{ . | relURL }}" alt="" width="56" height="56" loading="lazy">
             </a>
+            {{- end }}
             <div>
               <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
               <div class="feature-tags">{{ .Params.tags_display }}</div>
@@ -271,6 +273,9 @@
       {{- end }}
     </div>
     <a class="all-projects" href="{{ "projects/" | relURL }}">all projects →</a>
+    {{- with .Params.side }}
+    <p class="side-note">{{ . }} <a href="{{ "games/" | relURL }}">see&nbsp;them&nbsp;→</a></p>
+    {{- end }}
   </section>
 
   <section id="about">
@@ -307,7 +312,7 @@
   "name": "{{ .Site.Params.author }}",
   "url": "{{ .Site.BaseURL }}",
   "email": "{{ .Site.Params.email }}",
-  "jobTitle": "Senior Software Engineer & Indie Game Developer",
+  "jobTitle": "Senior Software Engineer",
   "description": "{{ .Site.Params.description }}",
   "sameAs": [
     "{{ .Site.Params.github }}",

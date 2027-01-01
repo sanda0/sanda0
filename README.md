@@ -2,7 +2,7 @@
 
 **Software Engineer** based in Sri Lanka — I love turning ideas into real things.
 
-I build fast backends, browser extensions with native host apps, and small mobile games.
+I make digital work easy for businesses: custom automation tools, fast backends, and MCP servers that connect business systems to AI agents.
 
 🐱 Fun fact: I'm a certified cat lover.
 

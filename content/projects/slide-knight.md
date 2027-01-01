@@ -2,9 +2,9 @@
 sitemap:
   priority: 0.7
 title: "Slide Knight"
+description: "Pixel-art sliding puzzle game for Android: 100 dungeon rooms, one rule. Swipe, slide until you hit a wall, and reach the stairs in as few moves as you can."
 tags_display: "godot · gdscript · go · android · admob"
-weight: 2
-featured: true
+weight: 10
 door: "games"
 image: "images/projects/slide-knight.png"
 logo: "images/projects/logos/slide-knight.png"
