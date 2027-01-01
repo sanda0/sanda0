@@ -12,8 +12,8 @@ disableKinds = ['taxonomy', 'term']
   priority = 0.5
 
 [params]
-  tagline = "Senior software engineer. I build fast backends, browser extensions with native host apps, and tools for people who run their own servers."
-  description = "Software engineer (5+ years): high-performance backends, IPC/RPC, C++, Go, Laravel, TypeScript."
+  tagline = "Senior software engineer. I build custom automation tools for businesses, the fast backends behind them, and the MCP servers that connect them to AI agents."
+  description = "Senior software engineer who makes digital work easy for businesses: custom automation tools, fast backends, and systems that AI agents can use through MCP."
   author = "Sandakelum Priyamantha"
   email = "sandakelum.work@gmail.com"
   phone = "+94 76 943 8974"
