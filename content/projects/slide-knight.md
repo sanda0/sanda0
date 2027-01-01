@@ -3,8 +3,7 @@ sitemap:
   priority: 0.7
 title: "Slide Knight"
 tags_display: "godot · gdscript · go · android · admob"
-weight: 2
-featured: true
+weight: 10
 door: "games"
 image: "images/projects/slide-knight.png"
 logo: "images/projects/logos/slide-knight.png"

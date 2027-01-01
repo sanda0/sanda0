@@ -3,9 +3,8 @@ sitemap:
   priority: 0.7
 title: "Blocky Blasters: Zombie Siege"
 tags_display: "godot · gdscript · android · admob"
-weight: 3
+weight: 11
 image: "images/projects/blocky-blasters.png"
-featured: true
 door: "games"
 logo: "images/projects/logos/blocky-blasters.png"
 blurb: "Blocky first-person shooter meets tower defense on Android. Build towers, survive the night."
